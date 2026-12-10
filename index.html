@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LearnwithNitin | English Tenses Challenge</title>
@@ -342,7 +344,7 @@ function shuffle(array){
   }
   return a;
 }
-function startGame(mode){
+function startGame(mode){gcEvent('tenses-test-started','Tenses test started');
   clearInterval(timerId);
   currentMode=mode; lastMode=mode;
   const pool=allQuestions(mode);
@@ -430,7 +432,7 @@ function nextQuestion(){
 function getUnlockedBadges(s){
   return badgeInfo.filter(b=>b.test(s)).map(b=>b.id);
 }
-function finishRound(){
+function finishRound(){gcEvent('tenses-test-completed','Tenses test completed');
   clearInterval(timerId);
   const oldUnlocked=getUnlockedBadges(stats);
   const earnedXP=score*10+20+(score===10?25:0);
@@ -541,5 +543,7 @@ function copyText(id){
 }
 renderDashboard();
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
